@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use Firebase\JWT\JWT;
 
+// Onlyoffice
 class DocumentController extends BaseController
 {
     public function editor($fileName = 'teste.docx')
