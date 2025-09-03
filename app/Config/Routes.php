@@ -31,3 +31,15 @@ $routes->get('leaflet', 'LeafletController::index');
 
 $routes->get('visjs',     'VisController::index');
 $routes->get('visjs-get', 'VisController::recupera_vinculos');
+
+// Onlyoffice
+$routes->get('document/(:any)', 'DocumentController::editor/$1');
+$routes->post('document/callback/(:any)', 'DocumentController::callback/$1');
+
+$routes->get('uploads/(:any)', function($file){
+    $path = WRITEPATH . "uploads/$file";
+    if(file_exists($path)){
+        return response()->download($path, null, true);
+    }
+    throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+});
